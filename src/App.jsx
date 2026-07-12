@@ -8,6 +8,9 @@ import PokemonPreview from "./components/PokemonPreview";
 import Loader from "./components/Loader";
 import Pagination from "./components/Pagination";
 
+import Navigation from "./components/Navigation";
+import StickerEditor from "./pages/StickerEditor";
+
 function App() {
 
   // States
@@ -25,6 +28,8 @@ function App() {
   const [selectedPokemon, setSelectedPokemon] = useState(null);
 
   const [loading, setLoading] = useState(true);
+
+  const [page, setPage] = useState("pokedex");
 
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -162,51 +167,68 @@ function App() {
   return (
     <Layout>
 
-      <div className="top-bar">
-
-        <SearchBar
-          searchTerm={searchTerm}
-          setSearchTerm={setSearchTerm}
-        />
-
-        <FilterControls
-          selectedType={selectedType}
-          setSelectedType={setSelectedType}
-
-          selectedAbility={selectedAbility}
-          setSelectedAbility={setSelectedAbility}
-
-          sortOption={sortOption}
-          setSortOption={setSortOption}
-
-          types={availableTypes}
-          abilities={availableAbilities}
-
-          resetFilters={resetFilters}
-        />
-
-      </div>
-
-      {loading ? (
-        <Loader />
-      ) : (
-        <PokedexList
-          pokemon={currentPokemon}
-          setSelectedPokemon={setSelectedPokemon}
-        />
-      )}
-
-      <Pagination
-        total={filteredData.length}
-        perPage={perPage}
-        currentPage={currentPage}
-        setCurrentPage={setCurrentPage}
+      <Navigation
+        page={page}
+        setPage={setPage}
       />
 
-      {selectedPokemon && (
-        <PokemonPreview
-          pokemon={selectedPokemon}
-          onClose={() => setSelectedPokemon(null)}
+      {page === "pokedex" && (
+      <>
+
+        <div className="top-bar">
+
+          <SearchBar
+            searchTerm={searchTerm}
+            setSearchTerm={setSearchTerm}
+          />
+
+          <FilterControls
+            selectedType={selectedType}
+            setSelectedType={setSelectedType}
+
+            selectedAbility={selectedAbility}
+            setSelectedAbility={setSelectedAbility}
+
+            sortOption={sortOption}
+            setSortOption={setSortOption}
+
+            types={availableTypes}
+            abilities={availableAbilities}
+
+            resetFilters={resetFilters}
+          />
+
+        </div>
+
+        {loading ? (
+          <Loader />
+        ) : (
+          <PokedexList
+            pokemon={currentPokemon}
+            setSelectedPokemon={setSelectedPokemon}
+          />
+        )}
+
+        <Pagination
+          total={filteredData.length}
+          perPage={perPage}
+          currentPage={currentPage}
+          setCurrentPage={setCurrentPage}
+        />
+
+              {selectedPokemon && (
+          <PokemonPreview
+            pokemon={selectedPokemon}
+            onClose={() => setSelectedPokemon(null)}
+          />
+        )}
+
+      </>
+      )}
+
+      {page === "editor" && (
+        <StickerEditor
+          pokemon={pokemonData}
         />
       )}
 
